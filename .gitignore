@@ -1,0 +1,12 @@
+.env
+.env.*
+node_modules/
+*.csv
+.DS_Store
+Thumbs.db
+
+*.xlsx
+*.xls
+*.tsv
+data/
+secrets/
