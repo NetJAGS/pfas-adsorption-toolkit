@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate adsorption capacity and removal efficiency for per- and polyfluoroalkyl substances (PFAS) in batch experiments.">
 <title>PFAS Adsorption Toolkit</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -40,16 +41,16 @@
 6,60
 24,52
 48,50</textarea>
-      <small id="sample-note">Synthetic example · Use commas, semicolons or tabs between values.</small>
+      <small id="sample-note">Separate values with commas, semicolons or tabs. The example uses synthetic data. CSV exports include observations and results.</small>
       <div class="actions"><button class="primary" type="submit">Calculate adsorption</button></div>
       <p id="status" role="status"></p>
     </form>
-    <div class="formula"><strong>Equations</strong><br>qₜ = (C₀ − Cₜ) V/m<br>Removal (%) = 100 × (C₀ − Cₜ)/C₀<br><small>V in L and m in g; the mL/mg input ratio is numerically equivalent.</small></div>
+    <div class="formula"><strong>Equations</strong><br>qₜ = (C₀ − Cₜ) V/m<br>Removal (%) = 100 × (C₀ − Cₜ)/C₀<br><small>Use V in L and m in g. The ratio is the same in mL/mg.</small></div>
   </section>
   <section class="output" aria-label="Results" aria-live="polite">
     <div class="metrics">
-      <div class="metric"><small>Final capacity (mg/g)</small><strong id="qt">—</strong></div>
-      <div class="metric"><small>Final removal (%)</small><strong id="removal">—</strong></div>
+      <div class="metric"><small>Final capacity (mg/g)</small><strong id="qt">N/A</strong></div>
+      <div class="metric"><small>Final removal (%)</small><strong id="removal">N/A</strong></div>
     </div>
     <div class="panel"><h2>Adsorption capacity (mg/g)</h2>
     <canvas id="chart" aria-describedby="chartSummary" aria-label="Plot of adsorption capacity versus time" role="img"></canvas>
@@ -59,8 +60,9 @@
 
   </section>
 </div>
-<p class="note">Designed for batch adsorption experiments assuming constant liquid volume and adsorbent mass, with concentration loss attributed to adsorption. Not suitable for systems with uncorrected sampling losses, significant degradation, or changing volume. Calculations run locally. The app does not upload inputs. Exported CSV files contain your observations and results. Author: Joy Anjora Ginting.</p>
+<p class="note"><strong>Interpretation</strong><br>This calculator has not been validated for routine laboratory use. The calculation assumes constant volume and adsorbent mass. It attributes all solute loss to adsorption. Account for sampling losses, degradation and volume changes before interpreting results.</p>
 </main>
+<footer>Joy Anjora Ginting · Environmental lab tools</footer>
 <script src="core.js"></script>
 <script src="app.js"></script>
 </body>

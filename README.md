@@ -1,56 +1,50 @@
 # PFAS Adsorption Toolkit
 
-Explore how residual PFAS concentration affects estimated adsorption capacity and removal in a constant-volume batch experiment. The calculator sorts observations by time and uses the last time point for the summary.
+Estimate adsorption capacity and removal efficiency for per- and polyfluoroalkyl substances (PFAS) in batch experiments.
 
 [![Live Demo for PFAS Adsorption Toolkit](docs/live-demo.svg)](https://netjags.github.io/pfas-adsorption-toolkit/)
 
 ![Synthetic adsorption curve and removal results](docs/preview.png)
 
-In the synthetic example, the concentration falls from 100 to 50 mg/L over 48 hours. With 60 mL of solution and 30 mg of adsorbent, that corresponds to 100 mg/g of estimated uptake and 50% removal.
+## Using the calculator
 
-## Features
+Open **Live Demo** or download the repository and open `index.html` in a browser. **Reset example** restores the synthetic data.
 
-- Input initial concentration, liquid volume and dry adsorbent mass.
-- Paste time and concentration observations from a spreadsheet.
-- Calculate adsorption capacity (mg/g) and removal (%).
-- Plot capacity against time and export the calculated data as CSV.
-- Run locally in a browser without installing dependencies or uploading experimental data.
+1. Enter the initial concentration in mg/L, solution volume in mL and dry adsorbent mass in mg.
+2. Paste two columns: time in hours and residual concentration in mg/L. Separate the values with commas, tabs or semicolons. An optional `time,Ct` header is supported.
+3. Select **Calculate adsorption**. The chart and table show observations in time order. The summary uses the last time point.
 
-## Run
+Use decimal points or scientific notation. Empty cells and extra columns trigger an error with the original line number.
 
-Select **Live Demo** above or open `index.html` locally in a modern browser. Keep `style.css`, `app.js` and `core.js` in the same folder. Select **Reset example** to restore the synthetic observations.
+## Calculation
 
-## Equations
+The mass balance uses initial concentration C0 and residual concentration Ct in mg/L, volume V in L and dry mass m in g. The input ratio mL/mg is numerically equal to L/g. Capacity qt is expressed in mg/g.
 
 ```
 qt = (C0 - Ct) * V / m
 Removal (%) = 100 * (C0 - Ct) / C0
 ```
 
-Use concentration in mg/L, volume in L, and dry adsorbent mass in g. The interface accepts mL and mg; their ratio is equivalent.
+In the synthetic example, concentration falls from 100 to 50 mg/L over 48 hours. With 60 mL of solution and 30 mg of adsorbent, the estimated capacity is 100 mg/g and removal is 50%.
 
-For instance, with synthetic data C0 = 100 mg/L, Ct = 50 mg/L, V = 60 mL, and m = 30 mg, qt = 100 mg/g and removal = 50%.
+## Limits of interpretation
 
-## Assumptions and limitations
+The calculation assumes constant liquid volume and adsorbent mass and attributes all solute loss to adsorption. Account for sampling losses, degradation and volume changes before interpreting results. Negative capacity means Ct exceeds C0 and warrants review. The tool does not fit kinetic models.
 
-This is a basic mass-balance calculator, not a kinetic model fitting package. It assumes constant liquid volume and known adsorbent mass, with aqueous concentration loss attributed to adsorption. Correct for volume changes and other loss mechanisms before applying it. Negative calculated capacity is preserved as a diagnostic. The example observations are synthetic; they are not published research results. Actual experimental data should be shared only with appropriate research permissions.
+The table and summary show up to six significant digits. Nonzero values below 0.0001 in magnitude use scientific notation. CSV exports retain the underlying numeric values.
 
-## Test
+This calculator has not been validated for routine laboratory use.
 
-```bash
+## Data and export
+
+Calculations run in your browser. The app does not upload inputs. **Export CSV** saves a local file containing observations and calculated results. Browser settings may override autocomplete preferences.
+
+## Tests
+
+Run the following command from the project folder with Node.js installed.
+
+```sh
 node --test tests/core.test.js
 ```
 
-## Author
-
-Joy Anjora Ginting — Environmental Engineering graduate student, National Chung Hsing University, Taiwan.
-
-This project is an initial portfolio tool; the implementation was prepared with AI coding assistance. Review and adapt it before presenting it as your own technical work.
-
-## Input and privacy
-
-Use synthetic data with decimal points. Scientific notation is supported. Leave no empty spreadsheet cells or extra tab-separated columns. Error messages count lines from the start of the pasted text.
-
-The table and summary show up to six significant digits, with scientific notation below 0.0001 in magnitude. CSV export uses the underlying numeric values.
-
-The chart includes a text summary. The app calculates locally and does not upload inputs. Browser settings can override autocomplete preferences. Downloaded CSV files remain on your device until you remove them.
+[Joy Anjora Ginting](https://github.com/NetJAGS) · Environmental lab tools

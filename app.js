@@ -43,7 +43,7 @@ function clearResults(message) {
   $('chartSummary').textContent = '';
   current=[];
   $("results").replaceChildren();
-  $("qt").textContent=$("removal").textContent="—";
+  $("qt").textContent=$("removal").textContent="N/A";
   $("export").disabled=true;
   $("status").textContent = message;
   draw();
