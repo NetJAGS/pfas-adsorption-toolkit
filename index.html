@@ -4,101 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PFAS Adsorption Toolkit</title>
-<style>
-:root{color-scheme:light;--ink:#19312c;--sub:#4d6660;--line:#d9e5df;--bg:#f4f8f6;--green:#11664e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
-header{background:#14392f;color:white;padding:32px max(20px,calc((100vw - 1050px)/2));}header h1{font-size:clamp(25px,4vw,38px);margin:0 0 6px;line-height:1.12}header p{margin:0;color:#c8e6dc}
-main{max-width:1090px;margin:auto;padding:22px 20px 40px}.layout{display:grid;grid-template-columns:minmax(270px,1fr) minmax(0,1.45fr);gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:14px;font-weight:650;margin:14px 0 4px}label{display:block;font-weight:600;margin:12px 0 5px}input,textarea{width:100%;font:inherit;border:1px solid #b8cbc3;border-radius:8px;padding:10px;color:var(--ink);background:#fbfdfc}textarea{min-height:180px;font-family:ui-monospace,monospace;font-size:13px}button{font:inherit;font-weight:650;border:none;border-radius:9px;padding:11px 14px;cursor:pointer;background:var(--green);color:white}button.secondary{background:#eaf3ee;color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.helper,small{color:var(--sub);font-size:13px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}.metric{min-width:0;overflow-wrap:anywhere;padding:12px;background:#eff6f2;border-radius:9px}.metric strong{display:block;font-size:23px;color:var(--green);font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f3f7f5;color:var(--sub)}canvas{display:block;width:100%;height:240px}#status{color:#9a4626;min-height:23px;font-size:13px;margin:10px 0 0}.foot{margin-top:20px;color:var(--sub);font-size:13px}.formula{padding:10px 12px;background:#f3f7f5;border-radius:8px;margin-top:14px}a{color:var(--green)}@media(max-width:740px){.layout{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>PFAS Adsorption Toolkit</h1><p>Calculate adsorption capacity and removal efficiency from batch concentration data.</p></header>
+<header>
+  <div class="bar">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="var(--accent)"/>
+      <path d="M12 7h8m-7 0v8L7 24q-1 2 2 2h14q3 0 2-2l-6-9V7M11 19h10" stroke="white" fill="none" stroke-width="2"/>
+    </svg>
+    <b>NetJAGS</b><span class="series">Environmental lab tools</span>
+    <span class="local">Runs locally</span>
+  </div>
+</header>
 <main>
-<div class="layout">
+  <div class="intro">
+    <div>
+      <div class="category">Batch adsorption</div>
+      <h1>PFAS Adsorption Toolkit</h1>
+      <p>Track adsorption capacity and removal efficiency over time.</p>
+    </div>
+    <svg class="trace" aria-hidden="true" viewBox="0 0 260 104" stroke="currentColor" fill="none" stroke-width="2.5"><path d="M10 93Q55 20 137 18T255 12"/><circle cx="10" cy="93" r="5" fill="white"/><circle cx="33" cy="65" r="5" fill="white"/><circle cx="69" cy="38" r="5" fill="white"/><circle cx="137" cy="18" r="5" fill="white"/><circle cx="221" cy="13" r="5" fill="white"/></svg>
+  </div>
+  <div class="workspace">
   <section class="panel">
-    <h2>Experimental inputs</h2>
+    <div class="panel-heading"><h2>Batch inputs</h2><button id="example" class="subtle" type="button">Reset example</button></div>
     <form id="form">
       <label for="c0">Initial concentration C₀ (mg/L)</label><input id="c0" type="number" min="0" step="any" value="100" required>
       <label for="volume">Solution volume (mL)</label><input id="volume" type="number" min="0" step="any" value="60" required>
       <label for="mass">Dry adsorbent mass (mg)</label><input id="mass" type="number" min="0" step="any" value="30" required>
       <label for="rows">Time (h), residual concentration (mg/L)</label>
-      <textarea id="rows" required aria-describedby="sample-note">0,100
+      <textarea id="rows" rows="6" required aria-describedby="sample-note">0,100
 0.5,82
 1,75
 6,60
 24,52
 48,50</textarea>
-      <small id="sample-note">Illustrative synthetic data only. Paste two comma-, semicolon-, or tab-separated columns of synthetic data.</small>
-      <div class="actions"><button type="submit">Calculate</button><button id="example" class="secondary" type="button">Reset example</button></div>
+      <small id="sample-note">Synthetic example · Use commas, semicolons or tabs between values.</small>
+      <div class="actions"><button class="primary" type="submit">Calculate adsorption</button></div>
       <p id="status" role="status"></p>
     </form>
     <div class="formula"><strong>Equations</strong><br>qₜ = (C₀ − Cₜ) V/m<br>Removal (%) = 100 × (C₀ − Cₜ)/C₀<br><small>V in L and m in g; the mL/mg input ratio is numerically equivalent.</small></div>
   </section>
-  <section class="panel">
-    <h2>Results</h2>
+  <section class="output" aria-label="Results" aria-live="polite">
     <div class="metrics">
       <div class="metric"><small>Final capacity (mg/g)</small><strong id="qt">—</strong></div>
       <div class="metric"><small>Final removal (%)</small><strong id="removal">—</strong></div>
     </div>
-    <h3>Adsorption capacity over time</h3>
+    <div class="panel"><h2>Adsorption capacity (mg/g)</h2>
     <canvas id="chart" aria-label="Plot of adsorption capacity versus time" role="img"></canvas>
-    <div class="scroll"><table><thead><tr><th>Time (h)</th><th>Cₜ (mg/L)</th><th>qₜ (mg/g)</th><th>Removal (%)</th></tr></thead><tbody id="results"></tbody></table></div>
-    <div class="actions"><button id="export" type="button" disabled>Export CSV</button></div>
+    </div>
+    <div class="panel"><div class="panel-heading"><h2>Observations</h2><button id="export" class="subtle" type="button" disabled>Export CSV ↓</button></div><div class="scroll"><table><thead><tr><th>Time (h)</th><th>Cₜ (mg/L)</th><th>qₜ (mg/g)</th><th>Removal (%)</th></tr></thead><tbody id="results"></tbody></table></div></div>
+
   </section>
 </div>
-<p class="foot">Designed for batch adsorption experiments assuming constant liquid volume and adsorbent mass, with concentration loss attributed to adsorption. Not suitable for systems with uncorrected sampling losses, significant degradation, or changing volume. No data is sent to a server. Author: Joy Anjora Ginting.</p>
+<p class="note">Designed for batch adsorption experiments assuming constant liquid volume and adsorbent mass, with concentration loss attributed to adsorption. Not suitable for systems with uncorrected sampling losses, significant degradation, or changing volume. No data is sent to a server. Author: Joy Anjora Ginting.</p>
 </main>
 <script src="core.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-let current = [];
-function draw() {
-  const canvas = $("chart"), w = canvas.clientWidth, h = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
-  if (!w || !h) return;
-  canvas.width = w*dpr; canvas.height = h*dpr;
-  const ctx = canvas.getContext("2d"); ctx.scale(dpr,dpr);
-  const left=52,right=17,top=15,bottom=38, pw=w-left-right,ph=h-top-bottom;
-  if (!current.length) return;
-  const xmax=current[current.length-1].time || 1;
-  const ymin=Math.min(0,...current.map(p=>p.qt)), ymax=Math.max(0,...current.map(p=>p.qt)) || (ymin === 0 ? 1 : 0);
-  const x=t=>left+t/xmax*pw, y=q=>top+(ymax-q)/(ymax-ymin)*ph;
-  ctx.font="11px system-ui";ctx.fillStyle="#4d6660";ctx.strokeStyle="#d9e5df";ctx.lineWidth=1;
-  for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4, py=y(v);ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right,py);ctx.stroke();ctx.textAlign="right";ctx.fillText(Number(v.toPrecision(3)),left-7,py+4)}
-  for(let i=0;i<=4;i++){const v=xmax*i/4;ctx.textAlign="center";ctx.fillText(Number(v.toPrecision(3)),x(v),h-bottom+16)}
-  ctx.fillText("Time (h)",left+pw/2,h-5);
-  ctx.strokeStyle="#11664e";ctx.lineWidth=2;ctx.beginPath();
-  current.forEach((p,i)=>i?ctx.lineTo(x(p.time),y(p.qt)):ctx.moveTo(x(p.time),y(p.qt)));ctx.stroke();
-  ctx.fillStyle="#11664e";current.forEach(p=>{ctx.beginPath();ctx.arc(x(p.time),y(p.qt),3.5,0,2*Math.PI);ctx.fill()});
-}
-function run(){
-  try{
-    current=Adsorption.calculate(Number($("c0").value), Number($("volume").value), Number($("mass").value), Adsorption.parseRows($("rows").value));
-    const final=current[current.length-1];
-    const format=n=>n !== 0 && Math.abs(n)<0.01 ? n.toExponential(3) : n.toFixed(2);
-    $("qt").textContent=format(final.qt);$("removal").textContent=format(final.removal);
-    $("results").replaceChildren(...current.map(p=>{
-      const tr=document.createElement("tr");
-      [p.time,p.ct,p.qt,p.removal].forEach(n=>{const td=document.createElement("td");td.textContent=format(n);tr.appendChild(td)});return tr
-    }));
-    $("status").textContent=current.some(p=>p.ct>Number($("c0").value))?"Some residual concentrations exceed C₀. Check analytical uncertainty or experimental conditions.":"";
-    $("export").disabled=false;draw();
-  }catch(err){current=[];$("status").textContent=err.message;$("results").replaceChildren();$("qt").textContent="—";$("removal").textContent="—";$("export").disabled=true;draw()}
-}
-$("form").addEventListener("input",()=>{
-  current=[];
-  $("results").replaceChildren();
-  $("qt").textContent=$("removal").textContent="—";
-  $("export").disabled=true;
-  $("status").textContent="Inputs changed. Calculate again to refresh results.";
-  draw();
-});
-$("form").addEventListener("submit",e=>{e.preventDefault();run()});
-$("example").addEventListener("click",()=>{$("c0").value=100;$("volume").value=60;$("mass").value=30;$("rows").value="0,100\n0.5,82\n1,75\n6,60\n24,52\n48,50";run()});
-$("export").addEventListener("click",()=>{
-  const csv=["time_h,Ct_mg_L,qt_mg_g,removal_pct",...current.map(p=>[p.time,p.ct,p.qt,p.removal].join(","))].join("\n");
-  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="adsorption_results.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-});
-window.addEventListener("resize",draw);run();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

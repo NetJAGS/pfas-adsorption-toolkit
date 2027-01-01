@@ -1,6 +1,10 @@
 # PFAS Adsorption Toolkit
 
-A lightweight, browser-based calculator for batch adsorption experiments. It converts residual concentration measurements into time-dependent adsorption capacity and removal efficiency.
+Explore how residual PFAS concentration affects estimated adsorption capacity and removal in a constant-volume batch experiment. The calculator sorts observations by time and uses the last time point for the summary.
+
+![Synthetic adsorption curve and removal results](docs/preview.png)
+
+In the synthetic example, the concentration falls from 100 to 50 mg/L over 48 hours. With 60 mL of solution and 30 mg of adsorbent, that corresponds to 100 mg/g of estimated uptake and 50% removal.
 
 ## Features
 
@@ -12,7 +16,7 @@ A lightweight, browser-based calculator for batch adsorption experiments. It con
 
 ## Run
 
-Open `index.html` in a modern browser. Keep `core.js` in the same folder.
+Open `index.html` in a modern browser. Keep `style.css`, `app.js` and `core.js` in the same folder. Select **Reset example** to restore the synthetic observations.
 
 For a public demo, enable GitHub Pages for this repository from the main branch and root directory.
 
