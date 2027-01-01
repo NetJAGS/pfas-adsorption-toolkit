@@ -29,12 +29,12 @@
   <div class="workspace">
   <section class="panel">
     <div class="panel-heading"><h2>Batch inputs</h2><button id="example" class="subtle" type="button">Reset example</button></div>
-    <form id="form">
-      <label for="c0">Initial concentration C₀ (mg/L)</label><input id="c0" type="number" min="0" step="any" value="100" required>
-      <label for="volume">Solution volume (mL)</label><input id="volume" type="number" min="0" step="any" value="60" required>
-      <label for="mass">Dry adsorbent mass (mg)</label><input id="mass" type="number" min="0" step="any" value="30" required>
+    <form id="form" autocomplete="off">
+      <label for="c0">Initial concentration C₀ (mg/L)</label><input autocomplete="off" spellcheck="false" id="c0" type="number" min="0" step="any" value="100" required>
+      <label for="volume">Solution volume (mL)</label><input autocomplete="off" spellcheck="false" id="volume" type="number" min="0" step="any" value="60" required>
+      <label for="mass">Dry adsorbent mass (mg)</label><input autocomplete="off" spellcheck="false" id="mass" type="number" min="0" step="any" value="30" required>
       <label for="rows">Time (h), residual concentration (mg/L)</label>
-      <textarea id="rows" rows="6" required aria-describedby="sample-note">0,100
+      <textarea autocomplete="off" id="rows" spellcheck="false" rows="6" required aria-describedby="sample-note">0,100
 0.5,82
 1,75
 6,60
@@ -52,13 +52,14 @@
       <div class="metric"><small>Final removal (%)</small><strong id="removal">—</strong></div>
     </div>
     <div class="panel"><h2>Adsorption capacity (mg/g)</h2>
-    <canvas id="chart" aria-label="Plot of adsorption capacity versus time" role="img"></canvas>
+    <canvas id="chart" aria-describedby="chartSummary" aria-label="Plot of adsorption capacity versus time" role="img"></canvas>
+        <p id="chartSummary" class="chart-summary"></p>
     </div>
     <div class="panel"><div class="panel-heading"><h2>Observations</h2><button id="export" class="subtle" type="button" disabled>Export CSV ↓</button></div><div class="scroll"><table><thead><tr><th>Time (h)</th><th>Cₜ (mg/L)</th><th>qₜ (mg/g)</th><th>Removal (%)</th></tr></thead><tbody id="results"></tbody></table></div></div>
 
   </section>
 </div>
-<p class="note">Designed for batch adsorption experiments assuming constant liquid volume and adsorbent mass, with concentration loss attributed to adsorption. Not suitable for systems with uncorrected sampling losses, significant degradation, or changing volume. No data is sent to a server. Author: Joy Anjora Ginting.</p>
+<p class="note">Designed for batch adsorption experiments assuming constant liquid volume and adsorbent mass, with concentration loss attributed to adsorption. Not suitable for systems with uncorrected sampling losses, significant degradation, or changing volume. Calculations run locally. The app does not upload inputs. Exported CSV files contain your observations and results. Author: Joy Anjora Ginting.</p>
 </main>
 <script src="core.js"></script>
 <script src="app.js"></script>

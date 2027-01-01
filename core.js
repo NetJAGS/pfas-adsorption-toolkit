@@ -17,16 +17,35 @@
     }).sort((a, b) => a.time - b.time);
   }
 
-  function parseRows(input) {
-    const lines = input.trim().split(/\r?\n/).filter(line => line.trim());
-    if (lines.length && /^time\s*[,;\t]/i.test(lines[0].trim())) lines.shift();
-    return lines.map((line, i) => {
-      const fields = line.trim().split(/[,;\t]/).map(s => s.trim());
-      if (fields.length !== 2 || fields.some(s => !s || !Number.isFinite(Number(s)))) throw new Error("Row " + (i+1) + ": enter two numbers separated by commas, semicolons or tabs.");
-      return { time: Number(fields[0]), ct: Number(fields[1]) };
+  function parseRows(text) {
+    const rows = [];
+    let headerSeen = false;
+    const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+    text.split(/\r\n?|\n/).forEach((line, index) => {
+      // Split before trimming so leading and trailing empty spreadsheet cells survive.
+      if (/^ *$/.test(line)) return;
+      const cells = line.split(/[\t,;]/).map(cell => cell.trim());
+      if (!headerSeen && !rows.length && /^time$/i.test(cells[0]) && cells.length === 2 && cells[1] && !decimal.test(cells[1])) {
+        headerSeen = true;
+        return;
+      }
+      if (cells.length !== 2 || cells.some(cell => !decimal.test(cell) || !Number.isFinite(Number(cell)))) {
+        throw Error('Row ' + (index + 1) + ': enter two numbers (time and concentration). Check empty or extra cells.');
+      }
+      const [time, ct] = cells.map(Number);
+      if (time < 0 || ct < 0) throw Error('Row ' + (index + 1) + ': time and concentration must be non-negative.');
+      rows.push({ time, ct });
     });
+    return rows;
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { calculate, parseRows };
-  else global.Adsorption = { calculate, parseRows };
+  // Round only the display, never the exported values.
+  function formatValue(value) {
+    if (value === 0) return '0.00';
+    if (Math.abs(value) < 0.0001) return value.toExponential(4);
+    return String(Number(value.toPrecision(6)));
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = { calculate, parseRows, formatValue };
+  else global.Adsorption = { calculate, parseRows, formatValue };
 })(typeof globalThis !== "undefined" ? globalThis : this);

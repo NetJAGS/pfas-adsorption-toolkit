@@ -46,3 +46,11 @@ node --test tests/core.test.js
 Joy Anjora Ginting — Environmental Engineering graduate student, National Chung Hsing University, Taiwan.
 
 This project is an initial portfolio tool; the implementation was prepared with AI coding assistance. Review and adapt it before presenting it as your own technical work.
+
+## Input and privacy
+
+Use synthetic data with decimal points. Scientific notation is supported. Leave no empty spreadsheet cells or extra tab-separated columns. Error messages count lines from the start of the pasted text.
+
+The table and summary show up to six significant digits, with scientific notation below 0.0001 in magnitude. CSV export uses the underlying numeric values.
+
+The chart includes a text summary. The app calculates locally and does not upload inputs. Browser settings can override autocomplete preferences. Downloaded CSV files remain on your device until you remove them.

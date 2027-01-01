@@ -22,7 +22,12 @@ function run(){
   try{
     current=Adsorption.calculate(Number($("c0").value), Number($("volume").value), Number($("mass").value), Adsorption.parseRows($("rows").value));
     const final=current[current.length-1];
-    const format=n=>n !== 0 && Math.abs(n)<0.01 ? n.toExponential(3) : n.toFixed(2);
+    const format = Adsorption.formatValue;
+    const first = current[0];
+    const point = p => format(p.qt) + ' mg/g at ' + format(p.time) + ' h';
+    $('chartSummary').textContent = current.length === 1
+      ? 'One observation: ' + point(first) + '.'
+      : current.length + ' observations. First: ' + point(first) + '. Last: ' + point(final) + '.';
     $("qt").textContent=format(final.qt);$("removal").textContent=format(final.removal);
     $("results").replaceChildren(...current.map(p=>{
       const tr=document.createElement("tr");
@@ -30,16 +35,20 @@ function run(){
     }));
     $("status").textContent=current.some(p=>p.ct>Number($("c0").value))?"Some residual concentrations exceed C₀. Check analytical uncertainty or experimental conditions.":"";
     $("export").disabled=false;draw();
-  }catch(err){current=[];$("status").textContent=err.message;$("results").replaceChildren();$("qt").textContent="—";$("removal").textContent="—";$("export").disabled=true;draw()}
+  } catch (err) {
+    clearResults(err.message);
+  }
 }
-$("form").addEventListener("input",()=>{
+function clearResults(message) {
+  $('chartSummary').textContent = '';
   current=[];
   $("results").replaceChildren();
   $("qt").textContent=$("removal").textContent="—";
   $("export").disabled=true;
-  $("status").textContent="Inputs changed. Calculate again to refresh results.";
+  $("status").textContent = message;
   draw();
-});
+}
+$("form").addEventListener("input", () => clearResults("Inputs changed. Calculate again to refresh results."));
 $("form").addEventListener("submit",e=>{e.preventDefault();run()});
 $("example").addEventListener("click",()=>{$("c0").value=100;$("volume").value=60;$("mass").value=30;$("rows").value="0,100\n0.5,82\n1,75\n6,60\n24,52\n48,50";run()});
 $("export").addEventListener("click",()=>{

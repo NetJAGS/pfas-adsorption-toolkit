@@ -31,3 +31,19 @@ test('rejects invalid observations and empty tables', () => {
 test('rejects overflow before export', () => {
   assert.throws(() => calculate(100,1e308,1,[{time:1,ct:0}]), /numeric limits/);
 });
+
+test('preserves empty spreadsheet columns and reports original line numbers', () => {
+  for (const line of ['\t2\t3', '2\t3\t', '2\t\t3', '2,3,', '0x10,1', '\t']) {
+    assert.throws(() => parseRows('\n1,2\n' + line), /Row 3/);
+  }
+  assert.deepEqual(parseRows(' 1e-3\t .2 '), [{time:0.001, ct:0.2}]);
+});
+
+test('small synthetic values retain significant digits on screen', () => {
+  const { formatValue } = require('../core.js');
+  const [result] = calculate(0.02, 60, 30, [{time:1,ct:0.014}]);
+  assert.equal(formatValue(result.qt), '0.012');
+  assert.equal(formatValue(result.ct), '0.014');
+  assert.equal(formatValue(result.removal), '30');
+  assert.equal(Number(formatValue(-1.2345e-8)), -1.2345e-8);
+});

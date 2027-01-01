@@ -34,7 +34,7 @@ h1 {font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;color:var(--ink);line-h
 h2 {font-size:18px;letter-spacing:-.02em}
 label {display:block;margin:14px 0 5px;font-size:14px;font-weight:600}
 .helper {margin:4px 0 8px}
-input,select,textarea {display:block;color:inherit;font:inherit;padding:9px 12px;border:1px solid #bdcdda;width:100%;background:#fafcfe;border-radius:8px}
+input,select,textarea {display:block;color:inherit;font:inherit;padding:9px 12px;border:1px solid #72859a;width:100%;background:#fafcfe;border-radius:8px}
 textarea {resize:vertical;font:14px/1.45 Consolas,monospace;margin-bottom:6px}
 hr {border:0;border-top:1px solid var(--line);margin:20px 0}
 button {cursor:pointer;font:600 14px "Segoe UI",sans-serif;padding:10px 13px;border:none;border-radius:8px}
@@ -49,7 +49,7 @@ button:disabled {opacity:.5;cursor:not-allowed}
 canvas {display:block;width:100%;height:260px;margin-top:10px}
 .legend {justify-content:center;font-size:13px;color:var(--muted);margin-bottom:10px}
 .dot,.line {display:inline-block;background:#0c807e;border-radius:9px;width:9px;height:9px;margin-right:5px}
-.line {width:18px;height:3px;background:#e39743;vertical-align:middle}
+.line {width:18px;height:3px;background:#b4540c;vertical-align:middle}
 .scroll,.table-scroll {overflow-x:auto;margin-top:14px}
 table {width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
 table,.metric {font-variant-numeric:tabular-nums}
@@ -76,3 +76,5 @@ footer {text-align:center;padding-bottom:22px}
   canvas {height:230px}
   .muted {font-size:12px}
 }
+
+.chart-summary {margin-top:10px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
