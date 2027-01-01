@@ -2,6 +2,8 @@
 
 Explore how residual PFAS concentration affects estimated adsorption capacity and removal in a constant-volume batch experiment. The calculator sorts observations by time and uses the last time point for the summary.
 
+[![Live Demo for PFAS Adsorption Toolkit](docs/live-demo.svg)](https://netjags.github.io/pfas-adsorption-toolkit/)
+
 ![Synthetic adsorption curve and removal results](docs/preview.png)
 
 In the synthetic example, the concentration falls from 100 to 50 mg/L over 48 hours. With 60 mL of solution and 30 mg of adsorbent, that corresponds to 100 mg/g of estimated uptake and 50% removal.
@@ -16,9 +18,7 @@ In the synthetic example, the concentration falls from 100 to 50 mg/L over 48 ho
 
 ## Run
 
-Open `index.html` in a modern browser. Keep `style.css`, `app.js` and `core.js` in the same folder. Select **Reset example** to restore the synthetic observations.
-
-For a public demo, enable GitHub Pages for this repository from the main branch and root directory.
+Select **Live Demo** above or open `index.html` locally in a modern browser. Keep `style.css`, `app.js` and `core.js` in the same folder. Select **Reset example** to restore the synthetic observations.
 
 ## Equations
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="36" viewBox="0 0 132 36" role="img">
+  <title>Live Demo for PFAS Adsorption Toolkit</title>
+  <rect width="132" height="36" rx="8" fill="#11664e"/>
+  <path d="M16 11v14l12-7Z" fill="white"/>
+  <text x="37" y="23" fill="white" font-family="Arial, sans-serif" font-size="15" font-weight="bold">Live Demo</text>
+</svg>
