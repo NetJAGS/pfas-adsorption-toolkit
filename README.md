@@ -6,7 +6,7 @@ Estimate adsorption capacity and removal efficiency for per- and polyfluoroalkyl
 
 ![Synthetic adsorption curve and removal results](docs/preview.png)
 
-## Using the calculator
+## Quick start
 
 Open **Live Demo** or download the repository and open `index.html` in a browser. **Reset example** restores the synthetic data.
 
@@ -16,7 +16,7 @@ Open **Live Demo** or download the repository and open `index.html` in a browser
 
 Use decimal points or scientific notation. Empty cells and extra columns trigger an error with the original line number.
 
-## Calculation
+## Method
 
 The mass balance uses initial concentration C0 and residual concentration Ct in mg/L, volume V in L and dry mass m in g. The input ratio mL/mg is numerically equal to L/g. Capacity qt is expressed in mg/g.
 
@@ -39,7 +39,11 @@ This calculator has not been validated for routine laboratory use.
 
 Calculations run in your browser. The app does not upload inputs. **Export CSV** saves a local file containing observations and calculated results. Browser settings may override autocomplete preferences.
 
-## Tests
+## Verification
+
+The application uses JavaScript, HTML and CSS.
+
+[Automated tests](tests/core.test.js) cover mass balance, unit conversions and input validation.
 
 Run the following command from the project folder with Node.js installed.
 
@@ -47,4 +51,6 @@ Run the following command from the project folder with Node.js installed.
 node --test tests/core.test.js
 ```
 
-[Joy Anjora Ginting](https://github.com/NetJAGS) · Environmental lab tools
+[MIT license](LICENSE)
+
+[Joy Anjora Ginting](https://github.com/NetJAGS) · [Portfolio](https://netjags.github.io/) · Environmental lab tools
