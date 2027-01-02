@@ -1,8 +1,8 @@
 # PFAS Adsorption Toolkit
 
-Estimate adsorption capacity and removal efficiency for per- and polyfluoroalkyl substances (PFAS) in batch experiments.
+For students and researchers reviewing a batch time series, a fall in concentration is only part of the calculation. Use the solution volume and dry adsorbent mass to express uptake per gram.
 
-[![Live Demo for PFAS Adsorption Toolkit](docs/live-demo.svg)](https://netjags.github.io/pfas-adsorption-toolkit/)
+[![Live Demo for PFAS Adsorption Toolkit](docs/live-demo.svg)](https://netjags.github.io/pfas-adsorption-toolkit/) · [Source code](https://github.com/NetJAGS/pfas-adsorption-toolkit) · [Verification](#verification)
 
 ![Synthetic adsorption curve and removal results](docs/preview.png)
 
@@ -39,6 +39,10 @@ This calculator has not been validated for routine laboratory use.
 
 Calculations run in your browser. The app does not upload inputs. **Export CSV** saves a local file containing observations and calculated results. Browser settings may override autocomplete preferences.
 
+## Synthetic check
+
+Use 100 mg/L initially, 60 mL of solution and 30 mg of dry adsorbent. Enter `48,50` for time in hours and residual concentration in mg/L. The concentration change gives 3 mg removed from solution. Dividing by 0.030 g yields **100 mg/g** at 48 h and **50% removal**. This balance assumes constant volume and attributes the change to adsorption.
+
 ## Verification
 
 The application uses JavaScript, HTML and CSS.
@@ -50,6 +54,12 @@ Run the following command from the project folder with Node.js installed.
 ```sh
 node --test tests/core.test.js
 ```
+
+## Reproduce and cite
+
+Record the Git commit, units, input values and calculation settings alongside your results. See [citation metadata](CITATION.cff) for the software author and repository.
+
+For calculation issues, include a minimal synthetic input, expected result with units, actual output and browser version. For a proposed fix, include a regression test. Never post private measurements or credentials.
 
 [MIT license](LICENSE)
 

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the exact commit used."
+type: software
+title: "PFAS Adsorption Toolkit"
+authors:
+  - family-names: Ginting
+    given-names: Joy Anjora
+    orcid: "https://orcid.org/0009-0007-8264-1619"
+repository-code: "https://github.com/NetJAGS/pfas-adsorption-toolkit"
+url: "https://netjags.github.io/pfas-adsorption-toolkit/"
+license: MIT
